@@ -21,3 +21,4 @@ RUN mkdir -p /var/www/html/wordpress
 WORKDIR /var/www/html/wordpress
 
 ENTRYPOINT ["/usr/local/bin/wp_config.sh"]
+

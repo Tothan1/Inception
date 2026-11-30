@@ -33,3 +33,4 @@ else
 fi
 
 exec mysqld_safe --bind-address=0.0.0.0
+

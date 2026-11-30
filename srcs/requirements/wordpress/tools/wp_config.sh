@@ -35,3 +35,4 @@ grep "listen =" /etc/php/8.2/fpm/pool.d/www.conf
 echo "Launch PHP-FPM 8.2"
 
 exec /usr/sbin/php-fpm8.2 -F -y /etc/php/8.2/fpm/php-fpm.conf
+

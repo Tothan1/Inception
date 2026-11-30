@@ -35,4 +35,8 @@ status:
 logs:
 	@$(DOCKER_COMPOSE) logs -f
 
+<<<<<<< HEAD
 .PHONY: all build up down clean fclean re status logs setup stop start
+=======
+.PHONY: all build up down clean fclean re status logs setup stop start
+>>>>>>> 3a36d30 (good architecture for files)
