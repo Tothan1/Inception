@@ -1,6 +1,6 @@
 NAME          = inception
 DOCKER_COMPOSE = docker compose -f ./srcs/docker-compose.yml
-DATA_PATH     = /home/tle-rhun/data
+DATA_PATH     = /home/tyty/data
 
 all: up
 
@@ -35,8 +35,4 @@ status:
 logs:
 	@$(DOCKER_COMPOSE) logs -f
 
-<<<<<<< HEAD
 .PHONY: all build up down clean fclean re status logs setup stop start
-=======
-.PHONY: all build up down clean fclean re status logs setup stop start
->>>>>>> 3a36d30 (good architecture for files)

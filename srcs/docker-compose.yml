@@ -3,6 +3,9 @@ services:
     container_name: mariadb
     build:
       context: ./requirements/mariadb
+    secrets:
+      - db_password
+      - db_root_password
     env_file:
       - .env
     volumes:
@@ -15,6 +18,10 @@ services:
     container_name: wordpress
     build:
       context: ./requirements/wordpress
+    secrets:
+      - wp_user_password
+      - wp_admin_password
+      - db_password
     depends_on:
       - mariadb
     env_file:
@@ -43,21 +50,23 @@ secrets:
     file: ../secrets/db_password.txt
   db_root_password:
     file: ../secrets/db_root_password.txt
-  credentials:
-    file: ../secrets/credentials.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
 
 volumes:
   mariadb_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/tle-rhun/data/mariadb
+      device: /home/tyty/data/mariadb
       o: bind
   wordpress_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/tle-rhun/data/mariadb
+      device: /home/tyty/data/mariadb
       o: bind
 networks:
  inception_network:
