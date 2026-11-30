@@ -3,6 +3,10 @@
 FLAG="/var/lib/mysql/.flag"
 DB_DIR="/var/lib/mysql/wordpress"
 
+MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password.txt)
+MYSQL_PASSWORD=$(cat /run/secrets/db_password.txt)
+
+
 rm -f /var/run/mysqld/mysqld.pid
 rm -f /var/run/mysqld/mysqld.sock
 mkdir -p /var/run/mysqld

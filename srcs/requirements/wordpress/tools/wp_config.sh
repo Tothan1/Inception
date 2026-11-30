@@ -7,6 +7,10 @@ done
 FLAG="/var/www/html/wordpress/.flag"
 WP="/var/www/html/wordpress/wp-settings.php"
 
+ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password.txt)
+USER_PASSWORD=$(cat /run/secrets/wp_user_password.txt)
+MYSQL_PASSWORD=$(cat /run/secrets/db_password.txt)
+
 if [ ! -f "/var/www/html/wordpress/wp-config.php" ] || [ ! -f "$FLAG" ]; then
     wp core download --allow-root --path=/var/www/html/wordpress
     wp config create \
