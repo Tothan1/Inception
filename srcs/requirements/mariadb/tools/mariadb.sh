@@ -1,7 +1,7 @@
 #!/bin/sh
 
 FLAG="/var/lib/mysql/.flag"
-DB_DIR="/var/lib/mysql/wordpress"
+DB_DIR="/var/lib/mysql/${MYSQL_DATABASE}"
 
 MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
 MYSQL_PASSWORD=$(cat /run/secrets/db_password)
@@ -16,6 +16,8 @@ chown -R mysql:mysql /var/lib/mysql
 if [ ! -f "$FLAG" ] || [ ! -d "$DB_DIR" ] ; then
 
     echo "Init MariaDB"
+
+    mariadb-install-db --user=mysql --datadir=/var/lib/mysql
 
     service mariadb start
 
