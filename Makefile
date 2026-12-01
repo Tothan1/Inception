@@ -1,6 +1,6 @@
 NAME          = inception
 DOCKER_COMPOSE = docker compose -f ./srcs/docker-compose.yml
-DATA_PATH     = /home/tyty/data
+DATA_PATH     = /home/tle-rhun/data
 
 all: up
 
