@@ -24,7 +24,7 @@ if [ ! -f "/var/www/html/wordpress/wp-config.php" ] || [ ! -f "$FLAG" ]; then
         --admin_user="$ADMIN_USER" \
         --admin_password="$ADMIN_PASSWORD" \
         --admin_email="$ADMIN_EMAIL" --allow-root --path=/var/www/html/wordpress
-    wp user create "$USER_LOGIN" "$USER_EMAIL" --role=author --user_pass="$USER_PASS" --allow-root --path=/var/www/html/wordpress
+    wp user create "$USER_LOGIN" "$USER_EMAIL" --role=author --user_pass="$USER_PASSWORD" --allow-root --path=/var/www/html/wordpress
     chown -R www-data:www-data /var/www/html/wordpress
     touch "$FLAG"
 fi
