@@ -6,6 +6,7 @@ RUN apt-get update -y && \
     curl \
     php-fpm \
     php-mysql \
+    php8.2-zip \
     mariadb-client \
     ca-certificates && \
     apt clean && rm -rf /var/lib/apt/lists/*
