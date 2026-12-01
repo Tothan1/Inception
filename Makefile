@@ -15,10 +15,10 @@ down:
 	@$(DOCKER_COMPOSE) down
 
 stop:
-	$(COMPOSE) stop
+	@$(DOCKER_COMPOSE) stop
 
 start:
-	$(COMPOSE) start
+	@$(DOCKER_COMPOSE) start
 
 clean:
 	@$(DOCKER_COMPOSE) down -v --rmi all --remove-orphans
